@@ -16,33 +16,48 @@ public class FlashCard
         
         // delimiters are # signs, line feeds,carriage returns
         info.useDelimiter("[#\\n\\r]");  
-        
         // get information about the first key and value, 
         //which are the meanings of each <key, value> pair
-        String keyInfo = Scanner.nextLine();
-        String valueInfo = "replace this with the appropriate method call";
-        String currentLine = info.nextLine();
-
-
-
-        info.close();
-        
+        String keyInfo = info.next();
+        String valueInfo = info.next();
         String key;
         String value;
 
-        boolean done = false;
         //replace false with the appropriate method call
-        while (!done)   // Reads the key/value pairs from the file and puts them into the map   
+        while (info.hasNext())   // Reads the key/value pairs from the file and puts them into the map   
         {
-            key = "replace this with the appropriate method call";  
-            value = "replace this with the appropriate method call";
-            info.nextLine();
-            
+            key = info.nextLine();  
+            value = info.nextLine();
+            map.put(key, value);
             //Add the <key, value> pair to the map
             
         }
+        info.close();
+        Scanner scan = new Scanner(System.in); 
 
-        Scanner scan = new Scanner(System.in);
+        System.out.println("Please the information for number " + keyInfo + " type end to end this at anytime");
+        String userInput = scan.next();
+        if(map.get(userInput) != null)
+        {
+            System.out.println("The " + valueInfo + " is " + map.get(userInput));
+        }
+        else
+        {
+            System.out.println("Hey, so thats not an object on the list; Yikes! Would you like to add it? (y/n)");
+            String choice = scan.next();
+            if(choice.equalsIgnoreCase("y"))
+            {
+                System.out.println("What is the definition of your term? ");
+                String def = scan.next();
+                map.put(userInput, def);
+                FileWriter fileWriter = new FileWriter(fileName);
+                fileWriter.write(userInput + "#" + def);
+            }
+            else
+            {
+
+            }
+        }
         scan.close();
         // Interact with user, getting keys and displaying value
         
