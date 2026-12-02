@@ -1,7 +1,5 @@
 import java.io.*;
 import java.util.*;
-import java.util.HashMap;
-import java.util.Map;
 public class FlashCard
 {
     public static void main(String[] args) throws IOException 
@@ -26,20 +24,52 @@ public class FlashCard
         //replace false with the appropriate method call
         while (info.hasNext())   // Reads the key/value pairs from the file and puts them into the map   
         {
-            key = info.nextLine();  
-            value = info.nextLine();
+            key = info.next();  
+            value = info.next();
             map.put(key, value);
             //Add the <key, value> pair to the map
             
         }
+                Scanner scan = new Scanner(System.in); 
         info.close();
-        Scanner scan = new Scanner(System.in); 
 
-        System.out.println("Please the information for number " + keyInfo + " type end to end this at anytime");
+        System.out.println("Please the information for number " + keyInfo + " type end to end this at anytime also type quiz to get a quiz on the information");
         String userInput = scan.next();
-        if(map.get(userInput) != null)
+        if(userInput.equalsIgnoreCase("quiz"))
+        {   
         {
-            System.out.println("The " + valueInfo + " is " + map.get(userInput));
+            ArrayList<String> keys = new ArrayList<String>(map.keySet());
+
+            for(int i = 0; i < map.size(); i++)
+            {
+                int key2 = (int)(Math.random() * map.size());
+                String question = keys.get(key2);
+                String answer = map.get(question);
+
+                System.out.println("What is the definition of " + question + "? (Type end to stop)");
+
+                String input2 = scan.nextLine();
+                if(input2.equalsIgnoreCase("end"))
+                {
+                    break;
+                }
+                if(answer.equalsIgnoreCase(input2))
+                {
+                    System.out.println("You are correct!");
+                }
+                else
+                {
+                    System.out.println("Incorrect! The answer was: " + answer);
+                }
+                
+            }
+            
+        }
+            }
+        
+        else if(map.get(userInput) != null)
+        {
+            System.out.println(valueInfo + map.get(userInput));
         }
         else
         {
@@ -50,12 +80,9 @@ public class FlashCard
                 System.out.println("What is the definition of your term? ");
                 String def = scan.next();
                 map.put(userInput, def);
-                FileWriter fileWriter = new FileWriter(fileName);
-                fileWriter.write(userInput + "#" + def);
-            }
-            else
-            {
-
+                FileWriter fileWriter = new FileWriter(fileName, true); //using ,true allows for the file to be appeneded instead of wiped
+                fileWriter.write("\n" + userInput + "#" + def);
+                fileWriter.close();
             }
         }
         scan.close();
