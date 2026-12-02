@@ -8,7 +8,7 @@ public class FlashCard
 
         Map<String, String> map = new HashMap<>(); //line written by Dylan Varon (2026, 11/30/26, 10:02 AM)
         // Set up file reading   
-        String fileName = "data/numbers.txt";
+        String fileName = "periodic.txt";
         FileReader fin = new FileReader(fileName);
         Scanner info = new Scanner(fin);
         
@@ -20,12 +20,11 @@ public class FlashCard
         String valueInfo = info.next();
         String key;
         String value;
-
         //replace false with the appropriate method call
         while (info.hasNext())   // Reads the key/value pairs from the file and puts them into the map   
         {
             key = info.next();  
-            value = info.next();
+            value = info.nextLine();
             map.put(key, value);
             //Add the <key, value> pair to the map
             
@@ -39,16 +38,15 @@ public class FlashCard
         {   
         {
             ArrayList<String> keys = new ArrayList<String>(map.keySet());
-
+            Scanner scan2 = new Scanner(System.in); //second scanner bc without it it would automatically assume you were wrong for no reason
             for(int i = 0; i < map.size(); i++)
             {
                 int key2 = (int)(Math.random() * map.size());
                 String question = keys.get(key2);
                 String answer = map.get(question);
-
                 System.out.println("What is the definition of " + question + "? (Type end to stop)");
 
-                String input2 = scan.nextLine();
+                String input2 = scan2.nextLine();
                 if(input2.equalsIgnoreCase("end"))
                 {
                     break;
@@ -61,9 +59,9 @@ public class FlashCard
                 {
                     System.out.println("Incorrect! The answer was: " + answer);
                 }
-                
             }
-            
+            scan2.close();
+
         }
             }
         
