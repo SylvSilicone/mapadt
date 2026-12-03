@@ -8,7 +8,7 @@ public class FlashCard
 
         Map<String, String> map = new HashMap<>(); //line written by Dylan Varon (2026, 11/30/26, 10:02 AM)
         // Set up file reading   
-        String fileName = "periodic.txt";
+        String fileName = "periodic.txt"; //if the program errors then add data/ before the file name
         FileReader fin = new FileReader(fileName);
         Scanner info = new Scanner(fin);
         
