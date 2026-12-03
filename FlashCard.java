@@ -8,7 +8,7 @@ public class FlashCard
 
         Map<String, String> map = new HashMap<>(); //line written by Dylan Varon (2026, 11/30/26, 10:02 AM)
         // Set up file reading   
-        String fileName = "glossary.txt";
+        String fileName = "periodic.txt";
         FileReader fin = new FileReader(fileName);
         Scanner info = new Scanner(fin);
         
@@ -16,16 +16,20 @@ public class FlashCard
         info.useDelimiter("[#\\n\\r]");  
         // get information about the first key and value, 
         //which are the meanings of each <key, value> pair
-        String keyInfo = info.next();
-        String valueInfo = info.next();
+        String keyInfo = info.next().trim();
+        String valueInfo = info.next().trim();
+
         String key;
         String value;
         //replace false with the appropriate method call
         while (info.hasNext())   // Reads the key/value pairs from the file and puts them into the map   
         {
             key = info.next().trim(); //.trim was stolen by chatgpt, trim removes all white space in a string  
-            value = info.nextLine().trim();
-            map.put(key, value);
+            if (info.hasNext())
+            {
+                value = info.next().trim();
+                map.put(key, value);
+            }  
             //Add the <key, value> pair to the map
             
         }
