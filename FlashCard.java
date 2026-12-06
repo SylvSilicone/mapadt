@@ -35,60 +35,108 @@ public class FlashCard
         }
                 Scanner scan = new Scanner(System.in); 
         info.close();
+        boolean running = true;
 
-        System.out.println("Please the information for number " + keyInfo + " type end to end this at anytime also type quiz to get a quiz on the information");
-        String userInput = scan.next();
-        if(userInput.equalsIgnoreCase("quiz"))
-        {   
+        while (running)
         {
-            ArrayList<String> keys = new ArrayList<String>(map.keySet());
-            Scanner scan2 = new Scanner(System.in); //second scanner bc without it it would automatically assume you were wrong for no reason
-            for(int i = 0; i < map.size(); i++)
+            System.out.println("\n===== FLASHCARD MENU =====");
+            System.out.println("1. Practice");
+            System.out.println("2. Quiz");
+            System.out.println("3. Quit");
+            System.out.print("Choose an option: ");
+
+            String choice = scan.nextLine();
+
+            if (choice.equals("1") || choice.equalsIgnoreCase("Practice"))
             {
-                int key2 = (int)(Math.random() * map.size());
-                String question = keys.get(key2);
-                String answer = map.get(question);
-                System.out.println("What is the definition of " + question + "? (Type end to stop)");
+                boolean practicing = true;
 
-                String input2 = scan2.nextLine();
-                if(input2.equalsIgnoreCase("end"))
+                while (practicing)
                 {
-                    break;
-                }
-                if(answer.equalsIgnoreCase(input2))
-                {
-                    System.out.println("You are correct!");
-                }
-                else
-                {
-                    System.out.println("Incorrect! The answer was: " + answer);
+                    System.out.println("\nPlease enter the information for " + keyInfo);
+                    System.out.println("Type end to return to the main menu.");
+
+                    String userInput = scan.nextLine();
+
+                    if (userInput.equalsIgnoreCase("end"))
+                    {
+                        practicing = false;
+                    }
+                    else if (map.get(userInput) != null)
+                    {
+                        System.out.println(valueInfo + map.get(userInput));
+                    }
+                    else
+                    {
+                        System.out.println("Hey, so that's not an object on the list; Yikes! Would you like to add it? (y/n)");
+
+                        String addChoice = scan.nextLine();
+
+                        if (addChoice.equalsIgnoreCase("y"))
+                        {
+                            System.out.println("What is the definition of your term?");
+
+                            String def = scan.nextLine();
+
+                            map.put(userInput, def);
+
+                            FileWriter fileWriter = new FileWriter(fileName, true);
+                            fileWriter.write("\n" + userInput + "#" + def);
+                            fileWriter.close();
+
+                            System.out.println("Term successfully added!");
+                        }
+                    }
                 }
             }
-            scan2.close();
 
-        }
-            }
-        
-        else if(map.get(userInput) != null)
-        {
-            System.out.println(valueInfo + map.get(userInput));
-        }
-        else
-        {
-            System.out.println("Hey, so thats not an object on the list; Yikes! Would you like to add it? (y/n)");
-            String choice = scan.next();
-            if(choice.equalsIgnoreCase("y"))
+            else if (choice.equals("2") || choice.equalsIgnoreCase("Quiz"))
             {
-                System.out.println("What is the definition of your term? ");
-                String def = scan.next();
-                map.put(userInput, def);
-                FileWriter fileWriter = new FileWriter(fileName, true); //using ,true allows for the file to be appeneded instead of wiped
-                fileWriter.write("\n" + userInput + "#" + def);
-                fileWriter.close();
+                ArrayList<String> keys = new ArrayList<String>(map.keySet());
+
+                Collections.shuffle(keys); //taken from chatgpt because i wanted to know if there was a more efficent shuffling method
+
+                for (int i = 0; i < keys.size(); i++)
+                {
+                    String question = keys.get(i);
+                    String answer = map.get(question);
+
+                    System.out.println("\nWhat is the definition of " + question + "?");
+                    System.out.println("Type end to stop the quiz.");
+
+                    String input2 = scan.nextLine();
+
+                    if (input2.equalsIgnoreCase("end"))
+                    {
+                        break;
+                    }
+
+                    if (answer.equalsIgnoreCase(input2))
+                    {
+                        System.out.println("You are correct!");
+                    }
+                    else
+                    {
+                        System.out.println("Incorrect! The answer was: " + answer);
+                    }
+                }
+
+                System.out.println("\nReturning to main menu...");
+            }
+
+            else if (choice.equals("3") || choice.equalsIgnoreCase("Quit"))
+            {
+                running = false;
+                System.out.println("Thanks for using FlashCards!");
+            }
+
+            else
+            {
+                System.out.println("Invalid choice. Please choose Practice, Quiz, or Quit.");
             }
         }
+
         scan.close();
-        // Interact with user, getting keys and displaying value
-        
     }
-} 
+}
+
